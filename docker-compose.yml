@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  bot:
+    build: .
+    container_name: telebot
+    # This maps your local folder to the container folder
+    volumes:
+      - ./code_bin:/app/code_bin
+    # Takes keys from your .env file automatically
+    env_file:
+      - .env
+    # Keeps the container running if your script crashes immediately (optional debug helper)
+    restart: on-failure
